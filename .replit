@@ -1,0 +1,17 @@
+# Replit 설정 파일
+# - Run 버튼: 개발용 서버 (app.py)
+# - Deploy(배포): gunicorn 으로 wsgi.py 실행
+modules = ["python-3.11", "postgresql-16"]
+run = "pip install -q -r requirements.txt && python app.py"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["pip", "install", "-r", "requirements.txt"]
+run = ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "120", "wsgi:application"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80

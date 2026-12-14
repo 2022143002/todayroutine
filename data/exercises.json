@@ -1,0 +1,2281 @@
+{
+ "_설명": {
+  "start_ratio": "운동 경력 '입문' 남성 기준 시작 무게 = 몸무게 x 비율 (덤벨은 한 손 무게). 0이면 맨몸 운동 또는 보조 무게로 조절",
+  "increment": "한 번에 올리는 무게(kg)",
+  "level": "1 입문도 가능 / 2 기본기 필요 / 3 숙련자용",
+  "avoid_if_pain": "이 부위가 아프면 추천하지 않음"
+ },
+ "exercises": [
+  {
+   "id": "bench_press",
+   "name": "벤치프레스",
+   "aliases": [
+    "플랫 벤치",
+    "바벨 벤치프레스",
+    "벤치"
+   ],
+   "part": "가슴",
+   "area": "가슴 중앙",
+   "muscles": [
+    "대흉근",
+    "삼두",
+    "전면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "5-10",
+   "start_ratio": 0.5,
+   "increment": 2.5,
+   "cue": "견갑을 모으고 가슴을 들어 바를 명치 쪽으로 내린다.",
+   "avoid_if_pain": [
+    "어깨",
+    "손목"
+   ],
+   "alternatives": [
+    "dumbbell_bench_press",
+    "chest_press_machine",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "incline_bench_press",
+   "name": "인클라인 벤치프레스",
+   "aliases": [
+    "인클라인 바벨 프레스"
+   ],
+   "part": "가슴",
+   "area": "윗가슴",
+   "muscles": [
+    "대흉근 상부",
+    "전면 삼각근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "6-10",
+   "start_ratio": 0.4,
+   "increment": 2.5,
+   "cue": "벤치 각도는 30도 정도, 바는 쇄골 아래로 내린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "incline_dumbbell_press",
+    "incline_chest_press_machine"
+   ]
+  },
+  {
+   "id": "decline_bench_press",
+   "name": "디클라인 벤치프레스",
+   "aliases": [],
+   "part": "가슴",
+   "area": "아랫가슴",
+   "muscles": [
+    "대흉근 하부",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 3,
+   "rep_range": "6-10",
+   "start_ratio": 0.5,
+   "increment": 2.5,
+   "cue": "발을 고정하고 바를 가슴 아래쪽으로 내린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dips",
+    "cable_crossover_high"
+   ]
+  },
+  {
+   "id": "dumbbell_bench_press",
+   "name": "덤벨 벤치프레스",
+   "aliases": [
+    "덤벨 프레스"
+   ],
+   "part": "가슴",
+   "area": "가슴 중앙",
+   "muscles": [
+    "대흉근",
+    "삼두",
+    "전면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.18,
+   "increment": 2,
+   "cue": "덤벨을 가슴 옆까지 내리고 팔꿈치는 45도 정도로 벌린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "bench_press",
+    "chest_press_machine"
+   ]
+  },
+  {
+   "id": "incline_dumbbell_press",
+   "name": "인클라인 덤벨프레스",
+   "aliases": [
+    "인클라인 덤벨 벤치"
+   ],
+   "part": "가슴",
+   "area": "윗가슴",
+   "muscles": [
+    "대흉근 상부",
+    "전면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.15,
+   "increment": 2,
+   "cue": "30도 벤치에서 덤벨이 가슴 위쪽으로 모이게 민다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "incline_bench_press",
+    "incline_chest_press_machine"
+   ]
+  },
+  {
+   "id": "chest_press_machine",
+   "name": "체스트 프레스 머신",
+   "aliases": [
+    "체스트 프레스"
+   ],
+   "part": "가슴",
+   "area": "가슴 중앙",
+   "muscles": [
+    "대흉근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.4,
+   "increment": 5,
+   "cue": "손잡이가 가슴 중앙 높이에 오도록 의자를 맞춘다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "bench_press",
+    "dumbbell_bench_press"
+   ]
+  },
+  {
+   "id": "incline_chest_press_machine",
+   "name": "인클라인 체스트 프레스 머신",
+   "aliases": [],
+   "part": "가슴",
+   "area": "윗가슴",
+   "muscles": [
+    "대흉근 상부",
+    "전면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.3,
+   "increment": 5,
+   "cue": "등을 등받이에 붙이고 위쪽 대각선으로 민다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "incline_dumbbell_press"
+   ]
+  },
+  {
+   "id": "smith_bench_press",
+   "name": "스미스 벤치프레스",
+   "aliases": [],
+   "part": "가슴",
+   "area": "가슴 중앙",
+   "muscles": [
+    "대흉근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "스미스머신",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.4,
+   "increment": 2.5,
+   "cue": "바가 가슴 중앙에 닿도록 벤치 위치를 먼저 맞춘다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "bench_press",
+    "chest_press_machine"
+   ]
+  },
+  {
+   "id": "pec_deck",
+   "name": "펙덱 플라이",
+   "aliases": [
+    "버터플라이",
+    "플라이 머신"
+   ],
+   "part": "가슴",
+   "area": "가슴 안쪽",
+   "muscles": [
+    "대흉근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.25,
+   "increment": 5,
+   "cue": "팔꿈치를 살짝 굽힌 채 가슴을 모은다는 느낌으로 당긴다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dumbbell_fly",
+    "cable_crossover"
+   ]
+  },
+  {
+   "id": "dumbbell_fly",
+   "name": "덤벨 플라이",
+   "aliases": [],
+   "part": "가슴",
+   "area": "가슴 바깥쪽",
+   "muscles": [
+    "대흉근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 2,
+   "rep_range": "10-15",
+   "start_ratio": 0.08,
+   "increment": 1,
+   "cue": "팔꿈치 각도를 고정하고 어깨 높이 아래로 너무 내리지 않는다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "pec_deck",
+    "cable_crossover"
+   ]
+  },
+  {
+   "id": "cable_crossover",
+   "name": "케이블 크로스오버",
+   "aliases": [
+    "케이블 플라이"
+   ],
+   "part": "가슴",
+   "area": "가슴 안쪽",
+   "muscles": [
+    "대흉근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.12,
+   "increment": 2.5,
+   "cue": "상체를 살짝 숙이고 손을 배꼽 앞에서 모은다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "pec_deck",
+    "dumbbell_fly"
+   ]
+  },
+  {
+   "id": "cable_crossover_high",
+   "name": "로우 투 하이 케이블 플라이",
+   "aliases": [],
+   "part": "가슴",
+   "area": "윗가슴",
+   "muscles": [
+    "대흉근 상부"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 2,
+   "rep_range": "12-15",
+   "start_ratio": 0.08,
+   "increment": 2.5,
+   "cue": "아래에서 위로 쓸어 올리며 턱 높이에서 모은다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "incline_dumbbell_press"
+   ]
+  },
+  {
+   "id": "dips",
+   "name": "딥스",
+   "aliases": [
+    "체스트 딥스"
+   ],
+   "part": "가슴",
+   "area": "아랫가슴",
+   "muscles": [
+    "대흉근 하부",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 2,
+   "rep_range": "6-12",
+   "start_ratio": 0,
+   "increment": 2.5,
+   "cue": "상체를 앞으로 기울이고 어깨가 귀로 올라가지 않게 한다.",
+   "avoid_if_pain": [
+    "어깨",
+    "손목"
+   ],
+   "alternatives": [
+    "assisted_dip_machine",
+    "decline_bench_press"
+   ]
+  },
+  {
+   "id": "assisted_dip_machine",
+   "name": "어시스트 딥스 머신",
+   "aliases": [],
+   "part": "가슴",
+   "area": "아랫가슴",
+   "muscles": [
+    "대흉근 하부",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0,
+   "increment": 5,
+   "cue": "보조 무게가 클수록 쉬워진다. 점점 보조를 줄여 나간다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dips"
+   ]
+  },
+  {
+   "id": "push_up",
+   "name": "푸시업",
+   "aliases": [
+    "팔굽혀펴기"
+   ],
+   "part": "가슴",
+   "area": "가슴 중앙",
+   "muscles": [
+    "대흉근",
+    "삼두",
+    "코어"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "10-20",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "머리부터 발끝까지 일직선을 유지한다.",
+   "avoid_if_pain": [
+    "손목"
+   ],
+   "alternatives": [
+    "dumbbell_bench_press"
+   ]
+  },
+  {
+   "id": "incline_push_up",
+   "name": "인클라인 푸시업",
+   "aliases": [
+    "무릎 푸시업 대체"
+   ],
+   "part": "가슴",
+   "area": "아랫가슴",
+   "muscles": [
+    "대흉근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "10-20",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "벤치나 의자에 손을 올려 난이도를 낮춘다.",
+   "avoid_if_pain": [
+    "손목"
+   ],
+   "alternatives": [
+    "push_up"
+   ]
+  },
+  {
+   "id": "deadlift",
+   "name": "데드리프트",
+   "aliases": [
+    "컨벤셔널 데드리프트",
+    "데드"
+   ],
+   "part": "등",
+   "area": "등 전체",
+   "muscles": [
+    "척추기립근",
+    "둔근",
+    "햄스트링",
+    "광배근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 3,
+   "rep_range": "3-6",
+   "start_ratio": 0.8,
+   "increment": 5,
+   "cue": "바를 정강이에 붙이고 허리를 편 채 바닥을 밀어낸다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "romanian_deadlift",
+    "trap_bar_deadlift",
+    "back_extension"
+   ]
+  },
+  {
+   "id": "trap_bar_deadlift",
+   "name": "트랩바 데드리프트",
+   "aliases": [
+    "헥스바 데드리프트"
+   ],
+   "part": "등",
+   "area": "등 전체",
+   "muscles": [
+    "둔근",
+    "대퇴사두",
+    "척추기립근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "5-8",
+   "start_ratio": 0.8,
+   "increment": 5,
+   "cue": "육각 바 안에 서서 가슴을 세운 채 일어난다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "deadlift"
+   ]
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "랫풀다운",
+   "aliases": [
+    "렛풀다운",
+    "랫풀"
+   ],
+   "part": "등",
+   "area": "등 넓이",
+   "muscles": [
+    "광배근",
+    "이두"
+   ],
+   "type": "복합",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.5,
+   "increment": 5,
+   "cue": "가슴을 들고 바를 쇄골 쪽으로 당기며 팔꿈치를 옆구리로 내린다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "pull_up",
+    "assisted_pull_up",
+    "close_grip_pulldown"
+   ]
+  },
+  {
+   "id": "close_grip_pulldown",
+   "name": "클로즈그립 랫풀다운",
+   "aliases": [
+    "V바 랫풀다운"
+   ],
+   "part": "등",
+   "area": "등 아래쪽",
+   "muscles": [
+    "광배근 하부",
+    "이두"
+   ],
+   "type": "복합",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.5,
+   "increment": 5,
+   "cue": "V바를 잡고 명치 쪽으로 당긴다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "lat_pulldown"
+   ]
+  },
+  {
+   "id": "pull_up",
+   "name": "풀업",
+   "aliases": [
+    "턱걸이"
+   ],
+   "part": "등",
+   "area": "등 넓이",
+   "muscles": [
+    "광배근",
+    "이두",
+    "후면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 3,
+   "rep_range": "4-10",
+   "start_ratio": 0,
+   "increment": 2.5,
+   "cue": "매달린 상태에서 어깨를 먼저 내리고 가슴을 바 쪽으로 끌어올린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "assisted_pull_up",
+    "lat_pulldown"
+   ]
+  },
+  {
+   "id": "assisted_pull_up",
+   "name": "어시스트 풀업 머신",
+   "aliases": [
+    "보조 턱걸이"
+   ],
+   "part": "등",
+   "area": "등 넓이",
+   "muscles": [
+    "광배근",
+    "이두"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0,
+   "increment": 5,
+   "cue": "보조 무게를 점점 줄여 맨몸 풀업으로 넘어간다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "pull_up",
+    "lat_pulldown"
+   ]
+  },
+  {
+   "id": "barbell_row",
+   "name": "바벨 로우",
+   "aliases": [
+    "벤트오버 로우"
+   ],
+   "part": "등",
+   "area": "등 두께",
+   "muscles": [
+    "광배근",
+    "능형근",
+    "승모근 중부"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "6-10",
+   "start_ratio": 0.4,
+   "increment": 2.5,
+   "cue": "상체를 45도 숙이고 바를 배꼽 쪽으로 당긴다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "seated_cable_row",
+    "t_bar_row",
+    "chest_supported_row"
+   ]
+  },
+  {
+   "id": "t_bar_row",
+   "name": "티바 로우",
+   "aliases": [],
+   "part": "등",
+   "area": "등 두께",
+   "muscles": [
+    "광배근",
+    "능형근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "8-10",
+   "start_ratio": 0.4,
+   "increment": 2.5,
+   "cue": "가슴을 펴고 손잡이를 가슴 아래로 당긴다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "barbell_row",
+    "chest_supported_row"
+   ]
+  },
+  {
+   "id": "seated_cable_row",
+   "name": "시티드 케이블 로우",
+   "aliases": [
+    "시티드 로우",
+    "케이블 로우"
+   ],
+   "part": "등",
+   "area": "등 두께",
+   "muscles": [
+    "광배근",
+    "능형근",
+    "후면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.5,
+   "increment": 5,
+   "cue": "허리를 세운 채 손잡이를 배 쪽으로 당기고 견갑을 모은다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "barbell_row",
+    "seated_row_machine"
+   ]
+  },
+  {
+   "id": "seated_row_machine",
+   "name": "시티드 로우 머신",
+   "aliases": [
+    "로우 머신"
+   ],
+   "part": "등",
+   "area": "등 두께",
+   "muscles": [
+    "광배근",
+    "능형근"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.4,
+   "increment": 5,
+   "cue": "가슴 패드에 몸을 붙이고 팔꿈치를 뒤로 보낸다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "seated_cable_row"
+   ]
+  },
+  {
+   "id": "chest_supported_row",
+   "name": "체스트 서포티드 로우",
+   "aliases": [
+    "인클라인 덤벨 로우"
+   ],
+   "part": "등",
+   "area": "등 두께",
+   "muscles": [
+    "광배근",
+    "능형근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.12,
+   "increment": 2,
+   "cue": "인클라인 벤치에 엎드려 허리 부담 없이 당긴다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "barbell_row",
+    "seated_row_machine"
+   ]
+  },
+  {
+   "id": "one_arm_dumbbell_row",
+   "name": "원암 덤벨 로우",
+   "aliases": [
+    "덤벨 로우"
+   ],
+   "part": "등",
+   "area": "등 넓이",
+   "muscles": [
+    "광배근",
+    "능형근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.2,
+   "increment": 2,
+   "cue": "벤치에 한 손과 무릎을 대고 덤벨을 골반 쪽으로 당긴다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "seated_cable_row"
+   ]
+  },
+  {
+   "id": "straight_arm_pulldown",
+   "name": "스트레이트 암 풀다운",
+   "aliases": [
+    "암 풀다운"
+   ],
+   "part": "등",
+   "area": "등 넓이",
+   "muscles": [
+    "광배근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 2,
+   "rep_range": "12-15",
+   "start_ratio": 0.2,
+   "increment": 2.5,
+   "cue": "팔을 거의 편 채 바를 허벅지 쪽으로 눌러 내린다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "lat_pulldown"
+   ]
+  },
+  {
+   "id": "back_extension",
+   "name": "백 익스텐션",
+   "aliases": [
+    "하이퍼 익스텐션"
+   ],
+   "part": "등",
+   "area": "허리",
+   "muscles": [
+    "척추기립근",
+    "둔근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "허리를 과하게 젖히지 말고 몸이 일직선이 될 때까지만 올라온다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "romanian_deadlift"
+   ]
+  },
+  {
+   "id": "barbell_shrug",
+   "name": "바벨 슈러그",
+   "aliases": [
+    "슈러그"
+   ],
+   "part": "등",
+   "area": "승모근",
+   "muscles": [
+    "승모근 상부"
+   ],
+   "type": "고립",
+   "equipment": "바벨",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.6,
+   "increment": 5,
+   "cue": "어깨를 귀 쪽으로 똑바로 올렸다 내린다. 돌리지 않는다.",
+   "avoid_if_pain": [
+    "목"
+   ],
+   "alternatives": [
+    "dumbbell_shrug"
+   ]
+  },
+  {
+   "id": "dumbbell_shrug",
+   "name": "덤벨 슈러그",
+   "aliases": [],
+   "part": "등",
+   "area": "승모근",
+   "muscles": [
+    "승모근 상부"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.25,
+   "increment": 2,
+   "cue": "덤벨을 옆에 들고 어깨만 위아래로 움직인다.",
+   "avoid_if_pain": [
+    "목"
+   ],
+   "alternatives": [
+    "barbell_shrug"
+   ]
+  },
+  {
+   "id": "back_squat",
+   "name": "스쿼트",
+   "aliases": [
+    "바벨 스쿼트",
+    "백 스쿼트",
+    "스쿼트 바벨"
+   ],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두",
+    "둔근",
+    "내전근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "5-8",
+   "start_ratio": 0.6,
+   "increment": 5,
+   "cue": "발바닥 전체로 버티고 무릎은 발끝 방향, 허리는 중립을 유지한다.",
+   "avoid_if_pain": [
+    "무릎",
+    "허리",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "leg_press",
+    "goblet_squat",
+    "smith_squat",
+    "hack_squat"
+   ]
+  },
+  {
+   "id": "front_squat",
+   "name": "프론트 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두",
+    "코어"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 3,
+   "rep_range": "5-8",
+   "start_ratio": 0.45,
+   "increment": 2.5,
+   "cue": "바를 어깨 앞에 얹고 팔꿈치를 높게 들어 상체를 세운다.",
+   "avoid_if_pain": [
+    "무릎",
+    "손목",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "back_squat",
+    "goblet_squat"
+   ]
+  },
+  {
+   "id": "goblet_squat",
+   "name": "고블릿 스쿼트",
+   "aliases": [
+    "덤벨 스쿼트"
+   ],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.2,
+   "increment": 2,
+   "cue": "덤벨을 가슴 앞에 세워 들고 팔꿈치가 무릎 안쪽을 지나도록 앉는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "back_squat",
+    "leg_press"
+   ]
+  },
+  {
+   "id": "smith_squat",
+   "name": "스미스 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "스미스머신",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.5,
+   "increment": 5,
+   "cue": "발을 바보다 살짝 앞에 두고 앉는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목"
+   ],
+   "alternatives": [
+    "back_squat",
+    "leg_press"
+   ]
+  },
+  {
+   "id": "hack_squat",
+   "name": "핵 스쿼트",
+   "aliases": [
+    "핵 스쿼트 머신"
+   ],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 2,
+   "rep_range": "8-12",
+   "start_ratio": 0.6,
+   "increment": 5,
+   "cue": "등을 패드에 붙이고 무릎이 안으로 모이지 않게 앉는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "leg_press",
+    "back_squat"
+   ]
+  },
+  {
+   "id": "leg_press",
+   "name": "레그프레스",
+   "aliases": [
+    "레그 프레스"
+   ],
+   "part": "하체",
+   "area": "허벅지 전체",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 1.2,
+   "increment": 10,
+   "cue": "엉덩이가 들리지 않을 만큼만 내리고, 무릎을 끝까지 펴서 잠그지 않는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "고관절"
+   ],
+   "alternatives": [
+    "back_squat",
+    "hack_squat"
+   ]
+  },
+  {
+   "id": "romanian_deadlift",
+   "name": "루마니안 데드리프트",
+   "aliases": [
+    "RDL",
+    "루마니안 데드"
+   ],
+   "part": "하체",
+   "area": "허벅지 뒤",
+   "muscles": [
+    "햄스트링",
+    "둔근",
+    "척추기립근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "8-10",
+   "start_ratio": 0.5,
+   "increment": 5,
+   "cue": "무릎을 살짝 굽힌 채 엉덩이를 뒤로 빼며 바를 허벅지에 붙여 내린다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "dumbbell_rdl",
+    "lying_leg_curl"
+   ]
+  },
+  {
+   "id": "dumbbell_rdl",
+   "name": "덤벨 루마니안 데드리프트",
+   "aliases": [],
+   "part": "하체",
+   "area": "허벅지 뒤",
+   "muscles": [
+    "햄스트링",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.2,
+   "increment": 2,
+   "cue": "덤벨이 허벅지 앞을 스치듯 내려가게 한다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "romanian_deadlift"
+   ]
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "불가리안 스플릿 스쿼트",
+   "aliases": [
+    "불가리안 스쿼트"
+   ],
+   "part": "하체",
+   "area": "허벅지·엉덩이",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 2,
+   "rep_range": "8-12",
+   "start_ratio": 0.1,
+   "increment": 2,
+   "cue": "뒷발을 벤치에 올리고 앞다리로 수직으로 내려앉는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "lunge",
+    "leg_press"
+   ]
+  },
+  {
+   "id": "lunge",
+   "name": "런지",
+   "aliases": [
+    "워킹 런지",
+    "덤벨 런지"
+   ],
+   "part": "하체",
+   "area": "허벅지·엉덩이",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.1,
+   "increment": 2,
+   "cue": "앞 무릎이 발끝을 너무 넘지 않게 상체를 세운 채 내려간다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "bulgarian_split_squat",
+    "leg_press"
+   ]
+  },
+  {
+   "id": "lying_leg_curl",
+   "name": "라잉 레그컬",
+   "aliases": [
+    "레그컬"
+   ],
+   "part": "하체",
+   "area": "허벅지 뒤",
+   "muscles": [
+    "햄스트링"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.3,
+   "increment": 5,
+   "cue": "골반을 패드에 붙인 채 발뒤꿈치를 엉덩이 쪽으로 당긴다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "seated_leg_curl",
+    "romanian_deadlift"
+   ]
+  },
+  {
+   "id": "seated_leg_curl",
+   "name": "시티드 레그컬",
+   "aliases": [],
+   "part": "하체",
+   "area": "허벅지 뒤",
+   "muscles": [
+    "햄스트링"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.3,
+   "increment": 5,
+   "cue": "허벅지 패드를 단단히 고정하고 천천히 내린다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "lying_leg_curl"
+   ]
+  },
+  {
+   "id": "leg_extension",
+   "name": "레그 익스텐션",
+   "aliases": [],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.35,
+   "increment": 5,
+   "cue": "무릎 관절과 기계 축을 맞추고 위에서 1초 멈춘다.",
+   "avoid_if_pain": [
+    "무릎"
+   ],
+   "alternatives": [
+    "leg_press",
+    "goblet_squat"
+   ]
+  },
+  {
+   "id": "hip_thrust",
+   "name": "힙 쓰러스트",
+   "aliases": [
+    "바벨 힙쓰러스트"
+   ],
+   "part": "하체",
+   "area": "엉덩이",
+   "muscles": [
+    "둔근",
+    "햄스트링"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "8-12",
+   "start_ratio": 0.6,
+   "increment": 5,
+   "cue": "등 위쪽을 벤치에 대고 엉덩이를 조이며 골반을 밀어 올린다.",
+   "avoid_if_pain": [
+    "고관절"
+   ],
+   "alternatives": [
+    "glute_bridge",
+    "hip_abduction"
+   ]
+  },
+  {
+   "id": "glute_bridge",
+   "name": "글루트 브릿지",
+   "aliases": [
+    "힙 브릿지"
+   ],
+   "part": "하체",
+   "area": "엉덩이",
+   "muscles": [
+    "둔근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "누운 상태에서 엉덩이를 들어 어깨~무릎을 일직선으로 만든다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "hip_thrust"
+   ]
+  },
+  {
+   "id": "hip_abduction",
+   "name": "힙 어브덕션 머신",
+   "aliases": [
+    "어브덕션"
+   ],
+   "part": "하체",
+   "area": "엉덩이 옆",
+   "muscles": [
+    "중둔근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "15-20",
+   "start_ratio": 0.4,
+   "increment": 5,
+   "cue": "상체를 살짝 숙이면 엉덩이 옆에 더 잘 들어간다.",
+   "avoid_if_pain": [
+    "고관절"
+   ],
+   "alternatives": [
+    "glute_bridge"
+   ]
+  },
+  {
+   "id": "hip_adduction",
+   "name": "힙 어덕션 머신",
+   "aliases": [
+    "어덕션"
+   ],
+   "part": "하체",
+   "area": "허벅지 안쪽",
+   "muscles": [
+    "내전근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "15-20",
+   "start_ratio": 0.4,
+   "increment": 5,
+   "cue": "다리를 모을 때 천천히 조절한다.",
+   "avoid_if_pain": [
+    "고관절"
+   ],
+   "alternatives": [
+    "goblet_squat"
+   ]
+  },
+  {
+   "id": "standing_calf_raise",
+   "name": "스탠딩 카프 레이즈",
+   "aliases": [
+    "카프레이즈",
+    "종아리"
+   ],
+   "part": "하체",
+   "area": "종아리",
+   "muscles": [
+    "비복근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0.6,
+   "increment": 5,
+   "cue": "뒤꿈치를 끝까지 내렸다가 최대한 높이 든다.",
+   "avoid_if_pain": [
+    "발목"
+   ],
+   "alternatives": [
+    "seated_calf_raise"
+   ]
+  },
+  {
+   "id": "seated_calf_raise",
+   "name": "시티드 카프 레이즈",
+   "aliases": [],
+   "part": "하체",
+   "area": "종아리",
+   "muscles": [
+    "가자미근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "15-20",
+   "start_ratio": 0.3,
+   "increment": 5,
+   "cue": "무릎을 굽힌 자세로 종아리 깊은 근육을 쓴다.",
+   "avoid_if_pain": [
+    "발목"
+   ],
+   "alternatives": [
+    "standing_calf_raise"
+   ]
+  },
+  {
+   "id": "bodyweight_squat",
+   "name": "맨몸 스쿼트",
+   "aliases": [
+    "에어 스쿼트"
+   ],
+   "part": "하체",
+   "area": "허벅지 앞",
+   "muscles": [
+    "대퇴사두",
+    "둔근"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "15-25",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "팔을 앞으로 뻗어 균형을 잡고 엉덩이를 뒤로 빼며 앉는다.",
+   "avoid_if_pain": [
+    "무릎",
+    "발목"
+   ],
+   "alternatives": [
+    "goblet_squat"
+   ]
+  },
+  {
+   "id": "overhead_press",
+   "name": "오버헤드 프레스",
+   "aliases": [
+    "밀리터리 프레스",
+    "OHP"
+   ],
+   "part": "어깨",
+   "area": "어깨 앞·중간",
+   "muscles": [
+    "전면 삼각근",
+    "측면 삼각근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "5-8",
+   "start_ratio": 0.35,
+   "increment": 2.5,
+   "cue": "엉덩이와 복근을 조이고 바가 얼굴 앞을 지나 머리 위로 똑바로 올라가게 한다.",
+   "avoid_if_pain": [
+    "어깨",
+    "허리"
+   ],
+   "alternatives": [
+    "dumbbell_shoulder_press",
+    "shoulder_press_machine"
+   ]
+  },
+  {
+   "id": "dumbbell_shoulder_press",
+   "name": "덤벨 숄더프레스",
+   "aliases": [
+    "덤벨 숄더 프레스",
+    "숄더프레스"
+   ],
+   "part": "어깨",
+   "area": "어깨 앞·중간",
+   "muscles": [
+    "전면 삼각근",
+    "측면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.12,
+   "increment": 2,
+   "cue": "앉아서 덤벨을 귀 높이에서 시작해 머리 위로 민다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "overhead_press",
+    "shoulder_press_machine"
+   ]
+  },
+  {
+   "id": "shoulder_press_machine",
+   "name": "숄더 프레스 머신",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 앞·중간",
+   "muscles": [
+    "전면 삼각근",
+    "삼두"
+   ],
+   "type": "복합",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.3,
+   "increment": 5,
+   "cue": "손잡이가 어깨 높이에 오도록 의자를 맞춘다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dumbbell_shoulder_press"
+   ]
+  },
+  {
+   "id": "arnold_press",
+   "name": "아놀드 프레스",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 전체",
+   "muscles": [
+    "전면 삼각근",
+    "측면 삼각근"
+   ],
+   "type": "복합",
+   "equipment": "덤벨",
+   "level": 2,
+   "rep_range": "8-12",
+   "start_ratio": 0.1,
+   "increment": 2,
+   "cue": "손바닥이 얼굴을 보는 자세에서 돌리며 밀어 올린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dumbbell_shoulder_press"
+   ]
+  },
+  {
+   "id": "lateral_raise",
+   "name": "사이드 레터럴 레이즈",
+   "aliases": [
+    "레터럴 레이즈",
+    "사레레"
+   ],
+   "part": "어깨",
+   "area": "어깨 옆",
+   "muscles": [
+    "측면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0.05,
+   "increment": 1,
+   "cue": "팔꿈치를 살짝 굽히고 새끼손가락 쪽이 약간 위로 가게 어깨 높이까지 든다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "cable_lateral_raise",
+    "lateral_raise_machine"
+   ]
+  },
+  {
+   "id": "cable_lateral_raise",
+   "name": "케이블 레터럴 레이즈",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 옆",
+   "muscles": [
+    "측면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 2,
+   "rep_range": "12-15",
+   "start_ratio": 0.04,
+   "increment": 1.25,
+   "cue": "케이블을 몸 앞쪽으로 지나게 잡고 한 팔씩 든다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "lateral_raise"
+   ]
+  },
+  {
+   "id": "lateral_raise_machine",
+   "name": "레터럴 레이즈 머신",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 옆",
+   "muscles": [
+    "측면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.15,
+   "increment": 2.5,
+   "cue": "팔꿈치로 패드를 밀어 올린다는 느낌으로 든다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "lateral_raise"
+   ]
+  },
+  {
+   "id": "front_raise",
+   "name": "프론트 레이즈",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 앞",
+   "muscles": [
+    "전면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.06,
+   "increment": 1,
+   "cue": "반동 없이 눈높이까지만 든다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "dumbbell_shoulder_press"
+   ]
+  },
+  {
+   "id": "rear_delt_fly",
+   "name": "리어델트 플라이",
+   "aliases": [
+    "리버스 펙덱",
+    "후면 플라이"
+   ],
+   "part": "어깨",
+   "area": "어깨 뒤",
+   "muscles": [
+    "후면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0.15,
+   "increment": 2.5,
+   "cue": "가슴을 패드에 대고 팔을 옆으로 벌린다. 등을 쓰지 않도록 가볍게.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "face_pull",
+    "bent_over_rear_raise"
+   ]
+  },
+  {
+   "id": "bent_over_rear_raise",
+   "name": "벤트오버 리어 레이즈",
+   "aliases": [
+    "덤벨 리어델트"
+   ],
+   "part": "어깨",
+   "area": "어깨 뒤",
+   "muscles": [
+    "후면 삼각근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0.04,
+   "increment": 1,
+   "cue": "상체를 숙이고 팔을 옆으로 벌린다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "rear_delt_fly"
+   ]
+  },
+  {
+   "id": "face_pull",
+   "name": "페이스풀",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 뒤",
+   "muscles": [
+    "후면 삼각근",
+    "회전근개",
+    "승모근 중부"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "12-20",
+   "start_ratio": 0.2,
+   "increment": 2.5,
+   "cue": "로프를 얼굴 쪽으로 당기며 손이 귀 옆으로 벌어지게 한다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "rear_delt_fly"
+   ]
+  },
+  {
+   "id": "upright_row",
+   "name": "업라이트 로우",
+   "aliases": [],
+   "part": "어깨",
+   "area": "어깨 옆·승모",
+   "muscles": [
+    "측면 삼각근",
+    "승모근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "10-12",
+   "start_ratio": 0.2,
+   "increment": 2.5,
+   "cue": "넓게 잡고 팔꿈치가 손보다 높게, 가슴 높이까지만 당긴다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "lateral_raise"
+   ]
+  },
+  {
+   "id": "barbell_curl",
+   "name": "바벨 컬",
+   "aliases": [
+    "이두 컬"
+   ],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근"
+   ],
+   "type": "고립",
+   "equipment": "바벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.2,
+   "increment": 2.5,
+   "cue": "팔꿈치를 옆구리에 고정하고 반동 없이 올린다.",
+   "avoid_if_pain": [
+    "팔꿈치",
+    "손목"
+   ],
+   "alternatives": [
+    "dumbbell_curl",
+    "ez_bar_curl"
+   ]
+  },
+  {
+   "id": "ez_bar_curl",
+   "name": "이지바 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근"
+   ],
+   "type": "고립",
+   "equipment": "바벨",
+   "level": 1,
+   "rep_range": "8-12",
+   "start_ratio": 0.18,
+   "increment": 2.5,
+   "cue": "손목 부담이 적은 각도로 잡고 천천히 내린다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "barbell_curl"
+   ]
+  },
+  {
+   "id": "dumbbell_curl",
+   "name": "덤벨 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.07,
+   "increment": 1,
+   "cue": "올리면서 손바닥이 위를 보도록 돌린다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "barbell_curl",
+    "cable_curl"
+   ]
+  },
+  {
+   "id": "hammer_curl",
+   "name": "해머 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두·전완",
+   "muscles": [
+    "상완근",
+    "상완요골근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.08,
+   "increment": 1,
+   "cue": "손바닥이 서로 마주 보게 잡고 올린다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "dumbbell_curl"
+   ]
+  },
+  {
+   "id": "preacher_curl",
+   "name": "프리처 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.15,
+   "increment": 2.5,
+   "cue": "팔 뒤쪽을 패드에 붙이고 끝까지 펴지 말고 멈춘다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "barbell_curl"
+   ]
+  },
+  {
+   "id": "cable_curl",
+   "name": "케이블 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.15,
+   "increment": 2.5,
+   "cue": "케이블의 일정한 긴장을 유지하며 올린다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "dumbbell_curl"
+   ]
+  },
+  {
+   "id": "incline_dumbbell_curl",
+   "name": "인클라인 덤벨 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "이두",
+   "muscles": [
+    "상완이두근 장두"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 2,
+   "rep_range": "10-12",
+   "start_ratio": 0.05,
+   "increment": 1,
+   "cue": "인클라인 벤치에 기대 팔을 뒤로 늘어뜨린 채 올린다.",
+   "avoid_if_pain": [
+    "어깨",
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "dumbbell_curl"
+   ]
+  },
+  {
+   "id": "triceps_pushdown",
+   "name": "케이블 푸시다운",
+   "aliases": [
+    "트라이셉스 푸시다운",
+    "푸시다운"
+   ],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0.25,
+   "increment": 2.5,
+   "cue": "팔꿈치를 옆구리에 붙이고 아래로 끝까지 편다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "rope_pushdown",
+    "overhead_triceps_extension"
+   ]
+  },
+  {
+   "id": "rope_pushdown",
+   "name": "로프 푸시다운",
+   "aliases": [],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 1,
+   "rep_range": "12-15",
+   "start_ratio": 0.2,
+   "increment": 2.5,
+   "cue": "아래에서 로프를 양옆으로 벌리며 끝까지 편다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "triceps_pushdown"
+   ]
+  },
+  {
+   "id": "overhead_triceps_extension",
+   "name": "오버헤드 트라이셉스 익스텐션",
+   "aliases": [
+    "오버헤드 익스텐션"
+   ],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근 장두"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0.12,
+   "increment": 1,
+   "cue": "팔꿈치가 벌어지지 않게 머리 뒤로 내렸다 올린다.",
+   "avoid_if_pain": [
+    "어깨",
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "triceps_pushdown"
+   ]
+  },
+  {
+   "id": "skull_crusher",
+   "name": "라잉 트라이셉스 익스텐션",
+   "aliases": [
+    "스컬 크러셔"
+   ],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근"
+   ],
+   "type": "고립",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "8-12",
+   "start_ratio": 0.15,
+   "increment": 2.5,
+   "cue": "누워서 팔꿈치를 고정한 채 바를 이마 쪽으로 내린다.",
+   "avoid_if_pain": [
+    "팔꿈치"
+   ],
+   "alternatives": [
+    "triceps_pushdown"
+   ]
+  },
+  {
+   "id": "close_grip_bench_press",
+   "name": "클로즈그립 벤치프레스",
+   "aliases": [],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근",
+    "대흉근"
+   ],
+   "type": "복합",
+   "equipment": "바벨",
+   "level": 2,
+   "rep_range": "6-10",
+   "start_ratio": 0.4,
+   "increment": 2.5,
+   "cue": "어깨너비로 잡고 팔꿈치를 몸 쪽으로 붙여 내린다.",
+   "avoid_if_pain": [
+    "손목",
+    "어깨"
+   ],
+   "alternatives": [
+    "dips",
+    "triceps_pushdown"
+   ]
+  },
+  {
+   "id": "bench_dip",
+   "name": "벤치 딥스",
+   "aliases": [],
+   "part": "팔",
+   "area": "삼두",
+   "muscles": [
+    "상완삼두근"
+   ],
+   "type": "복합",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "벤치 끝을 잡고 팔꿈치를 뒤로 굽히며 내려간다.",
+   "avoid_if_pain": [
+    "어깨",
+    "손목"
+   ],
+   "alternatives": [
+    "triceps_pushdown"
+   ]
+  },
+  {
+   "id": "wrist_curl",
+   "name": "리스트 컬",
+   "aliases": [],
+   "part": "팔",
+   "area": "전완",
+   "muscles": [
+    "전완 굴곡근"
+   ],
+   "type": "고립",
+   "equipment": "덤벨",
+   "level": 1,
+   "rep_range": "15-20",
+   "start_ratio": 0.05,
+   "increment": 1,
+   "cue": "팔뚝을 허벅지에 대고 손목만 움직인다.",
+   "avoid_if_pain": [
+    "손목"
+   ],
+   "alternatives": [
+    "hammer_curl"
+   ]
+  },
+  {
+   "id": "plank",
+   "name": "플랭크",
+   "aliases": [],
+   "part": "코어",
+   "area": "복부 전체",
+   "muscles": [
+    "복횡근",
+    "복직근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "30-60초",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "엉덩이가 처지거나 솟지 않게 일직선을 유지한다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "dead_bug"
+   ]
+  },
+  {
+   "id": "side_plank",
+   "name": "사이드 플랭크",
+   "aliases": [],
+   "part": "코어",
+   "area": "옆구리",
+   "muscles": [
+    "복사근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "20-40초",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "팔꿈치를 어깨 바로 아래에 두고 골반을 들어 올린다.",
+   "avoid_if_pain": [
+    "어깨"
+   ],
+   "alternatives": [
+    "plank"
+   ]
+  },
+  {
+   "id": "crunch",
+   "name": "크런치",
+   "aliases": [],
+   "part": "코어",
+   "area": "윗배",
+   "muscles": [
+    "복직근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "15-20",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "허리는 바닥에 붙인 채 어깨만 둥글게 말아 올린다.",
+   "avoid_if_pain": [
+    "목"
+   ],
+   "alternatives": [
+    "cable_crunch"
+   ]
+  },
+  {
+   "id": "cable_crunch",
+   "name": "케이블 크런치",
+   "aliases": [],
+   "part": "코어",
+   "area": "윗배",
+   "muscles": [
+    "복직근"
+   ],
+   "type": "고립",
+   "equipment": "케이블",
+   "level": 2,
+   "rep_range": "12-15",
+   "start_ratio": 0.3,
+   "increment": 2.5,
+   "cue": "무릎을 꿇고 로프를 머리 옆에 고정한 채 몸을 말아 내린다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "crunch"
+   ]
+  },
+  {
+   "id": "hanging_leg_raise",
+   "name": "행잉 레그레이즈",
+   "aliases": [],
+   "part": "코어",
+   "area": "아랫배",
+   "muscles": [
+    "복직근 하부",
+    "장요근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 3,
+   "rep_range": "8-12",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "매달린 채 반동 없이 다리를 들어 골반을 말아 올린다.",
+   "avoid_if_pain": [
+    "허리",
+    "어깨",
+    "고관절"
+   ],
+   "alternatives": [
+    "lying_leg_raise",
+    "captains_chair"
+   ]
+  },
+  {
+   "id": "captains_chair",
+   "name": "캡틴스 체어 레그레이즈",
+   "aliases": [
+    "니레이즈"
+   ],
+   "part": "코어",
+   "area": "아랫배",
+   "muscles": [
+    "복직근 하부"
+   ],
+   "type": "고립",
+   "equipment": "머신",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "팔꿈치 패드에 기대 무릎을 가슴 쪽으로 당긴다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "hanging_leg_raise"
+   ]
+  },
+  {
+   "id": "lying_leg_raise",
+   "name": "라잉 레그레이즈",
+   "aliases": [],
+   "part": "코어",
+   "area": "아랫배",
+   "muscles": [
+    "복직근 하부"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "10-15",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "허리가 뜨지 않을 만큼만 다리를 내린다.",
+   "avoid_if_pain": [
+    "허리",
+    "고관절"
+   ],
+   "alternatives": [
+    "captains_chair"
+   ]
+  },
+  {
+   "id": "dead_bug",
+   "name": "데드버그",
+   "aliases": [],
+   "part": "코어",
+   "area": "복부 전체",
+   "muscles": [
+    "복횡근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "10-12",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "허리를 바닥에 붙인 채 반대 팔다리를 천천히 뻗는다.",
+   "avoid_if_pain": [],
+   "alternatives": [
+    "plank"
+   ]
+  },
+  {
+   "id": "russian_twist",
+   "name": "러시안 트위스트",
+   "aliases": [],
+   "part": "코어",
+   "area": "옆구리",
+   "muscles": [
+    "복사근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 1,
+   "rep_range": "20-30",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "상체를 뒤로 기울이고 몸통째 좌우로 돌린다.",
+   "avoid_if_pain": [
+    "허리"
+   ],
+   "alternatives": [
+    "side_plank"
+   ]
+  },
+  {
+   "id": "ab_wheel",
+   "name": "AB 롤아웃",
+   "aliases": [
+    "앱휠"
+   ],
+   "part": "코어",
+   "area": "복부 전체",
+   "muscles": [
+    "복직근",
+    "복횡근"
+   ],
+   "type": "고립",
+   "equipment": "맨몸",
+   "level": 3,
+   "rep_range": "6-12",
+   "start_ratio": 0,
+   "increment": 0,
+   "cue": "허리가 꺾이지 않는 지점까지만 굴려 나간다.",
+   "avoid_if_pain": [
+    "허리",
+    "어깨"
+   ],
+   "alternatives": [
+    "plank"
+   ]
+  },
+  {
+   "id": "kettlebell_swing",
+   "name": "케틀벨 스윙",
+   "aliases": [],
+   "part": "하체",
+   "area": "엉덩이",
+   "muscles": [
+    "둔근",
+    "햄스트링",
+    "코어"
+   ],
+   "type": "복합",
+   "equipment": "케틀벨",
+   "level": 2,
+   "rep_range": "15-20",
+   "start_ratio": 0.25,
+   "increment": 4,
+   "cue": "팔이 아니라 엉덩이를 튕기는 힘으로 가슴 높이까지 보낸다.",
+   "avoid_if_pain": [
+    "허리",
+    "발목",
+    "고관절"
+   ],
+   "alternatives": [
+    "romanian_deadlift",
+    "hip_thrust"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+# 아래 두 개는 Replit(리눅스) 배포 서버에서만 설치된다. 윈도우 PyCharm 에서는 건너뛴다.
+psycopg[binary]>=3.2; platform_system == "Linux"
+gunicorn>=22.0; platform_system == "Linux"

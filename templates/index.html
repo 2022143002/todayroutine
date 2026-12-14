@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘루틴</title>
+<meta name="theme-color" content="#121315">
+<meta name="description" content="내 상황에 맞춰 오늘의 운동을 정해 주는 AI 헬스 코치">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘루틴">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="{{ static_v('style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <h1 class="brand">오늘<b>루틴</b></h1>
+      <div class="top-right">
+        <div class="date" id="todayLabel"></div>
+        <div class="who" id="who" hidden><span id="whoName"></span> · <button type="button" class="linkbtn" id="logoutBtn">로그아웃</button></div>
+      </div>
+    </div>
+    <div class="plates" aria-hidden="true">
+      <i style="height:26px;background:var(--p-chest)"></i><i style="height:24px;background:var(--p-back)"></i><i style="height:21px;background:var(--p-legs)"></i><i style="height:17px;background:var(--p-shoulder)"></i><i style="height:13px;background:var(--p-arm)"></i>
+      <span class="note" style="margin-left:8px">내 상황에 맞춰 오늘의 운동을 정해 주는 AI 헬스 코치</span>
+    </div>
+  </header>
+
+  <!-- 로그인 / 회원가입 -->
+  <section id="auth" hidden>
+    <div class="card stack auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="atab" role="tab" id="authLoginTab" aria-selected="true">로그인</button>
+        <button type="button" class="atab" role="tab" id="authSignupTab" aria-selected="false">회원가입</button>
+      </div>
+      <p class="note" id="authLead" style="margin:0">기록은 계정마다 따로 저장돼요. 다른 사람과 기록이 섞이지 않아요.</p>
+      <form id="authForm" class="stack" style="gap:12px" autocomplete="on">
+        <div class="field"><label class="label" for="authId">아이디</label>
+          <input id="authId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required placeholder="영문 소문자, 숫자, _ 4~20자"></div>
+        <div class="field"><label class="label" for="authPw">비밀번호</label>
+          <input id="authPw" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="8자 이상"></div>
+        <div class="field" id="authPw2Box" hidden><label class="label" for="authPw2">비밀번호 확인</label>
+          <input id="authPw2" type="password" autocomplete="new-password" minlength="8" placeholder="한 번 더 입력"></div>
+        <p class="auth-err" id="authErr" role="alert" hidden></p>
+        <button class="btn" id="authSubmit">로그인</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 처음 사용 안내 (내 정보가 없을 때만) -->
+  <section id="onboard" hidden>
+    <ol class="steps" aria-label="시작 단계">
+      <li data-step="1">이용 안내</li><li data-step="2">내 정보</li><li data-step="3">평소 하던 운동</li>
+    </ol>
+
+    <div class="card stack" id="ob1">
+      <h2 class="big">시작하기 전에</h2>
+      <p style="margin:0">오늘루틴은 <b>내 정보와 운동 기록</b>을 보고 오늘 할 운동을 정해 줘요. 기록이 쌓일수록 추천이 정확해져요.</p>
+      <div class="howto">
+        <div><span class="n">1</span><div><b>내 정보 입력</b><p>키, 몸무게, 운동 경력으로 처음 하는 종목의 시작 무게를 추정해요.</p></div></div>
+        <div><span class="n">2</span><div><b>평소 하던 운동 입력</b><p>최근에 하던 종목과 무게를 몇 개만 적어 두면 첫 추천부터 내 수준에 맞춰져요.</p></div></div>
+        <div><span class="n">3</span><div><b>헬스장에서 루틴 받기</b><p>시간, 컨디션, 오늘 상황을 적고 루틴을 받은 뒤, 운동이 끝나면 실제 무게와 체감을 기록해요.</p></div></div>
+      </div>
+      <div class="terms">
+        <p class="label" style="margin:0 0 6px">이용 전 확인해 주세요</p>
+        <ul>
+          <li>추천 루틴과 시작 무게는 일반적인 기준으로 계산한 <b>참고용</b>이에요. 실제로 들어 보고 무게를 조절해 주세요.</li>
+          <li>운동 중 통증이 느껴지면 바로 멈추고, 부상이나 질환이 있다면 전문가와 먼저 상담해 주세요.</li>
+          <li>기록과 내 정보는 이 컴퓨터의 데이터베이스(todayroutine.db)에만 저장돼요. AI 추천을 받을 때는 운동 기록과 내 정보가 AI 서비스로 전송돼요.</li>
+          <li>처음 화면에 내가 하지 않은 기록이 보인다면 예시 기록이에요. 3단계에서 지우고 시작할 수 있어요.</li>
+        </ul>
+      </div>
+      <label class="agree"><input type="checkbox" id="agree"> 위 내용을 확인했어요</label>
+      <button class="btn" id="ob1Next" disabled>내 정보 입력하기</button>
+    </div>
+
+    <div class="card stack" id="ob2" hidden>
+      <h2>내 정보</h2>
+      <p class="note" style="margin:0">키와 몸무게는 꼭 입력해 주세요. 나머지는 나중에 <b>내 정보</b> 탭에서 바꿀 수 있어요.</p>
+      <div id="obProfile"></div>
+      <div class="row"><button class="btn ghost" id="ob2Back" type="button">이전</button><button class="btn" id="ob2Next" style="flex:1">저장하고 다음</button></div>
+    </div>
+
+    <div class="card stack" id="ob3" hidden>
+      <h2>평소 하던 운동</h2>
+      <p class="note" style="margin:0">최근에 하던 종목을 2~5개 정도 적어 주세요. 같은 종목을 날짜별로 여러 번 넣으면 무게 변화도 반영돼요. 처음이라면 건너뛰어도 돼요.</p>
+      <div id="obExisting" class="banner" hidden></div>
+      <div class="stack" style="gap:10px">
+        <div class="field"><label class="label" for="obName">종목</label><div id="obNameBox"></div></div>
+        <div class="grid4">
+          <div class="field"><label class="label" for="obW">무게 (kg)</label><input id="obW" type="number" min="0" step="0.5" inputmode="decimal" value="20"></div>
+          <div class="field"><label class="label" for="obR">횟수</label><input id="obR" type="number" min="1" inputmode="numeric" value="10"></div>
+          <div class="field"><label class="label" for="obS">세트</label><input id="obS" type="number" min="1" inputmode="numeric" value="3"></div>
+        </div>
+        <div class="field"><label class="label" for="obDate">운동한 날짜</label>
+          <input type="date" id="obDate">
+          <div class="chips" id="obDateChips" data-manual style="margin-top:8px">
+            <button type="button" class="chip" data-days="1">어제</button><button type="button" class="chip" data-days="2">그제</button><button type="button" class="chip" data-days="3">3일 전</button><button type="button" class="chip" data-days="7">1주 전</button><button type="button" class="chip" data-days="14">2주 전</button><button type="button" class="chip" data-days="30">한 달 전</button>
+          </div>
+        </div>
+        <div><p class="label">그때 체감</p>
+          <div class="chips" id="obFeel" data-single>
+            <button type="button" class="chip" data-v="쉬움">쉬움</button><button type="button" class="chip" data-v="적당" aria-pressed="true">적당</button><button type="button" class="chip" data-v="힘듦">힘듦</button>
+          </div>
+          <p class="note" style="margin:6px 0 0">체감은 다음 추천에서 무게를 올릴지 정하는 데 쓰여요.</p>
+        </div>
+        <div><p class="label">이 운동을 좋아하나요? (선택)</p>
+          <div class="chips" id="obPref" data-single>
+            <button type="button" class="chip" data-v="like">좋아요</button><button type="button" class="chip" data-v="" aria-pressed="true">보통</button><button type="button" class="chip" data-v="dislike">별로예요</button>
+          </div>
+          <input id="obReason" class="custom-name" maxlength="80" placeholder="이유 한 줄 (선택) 예) 자극이 잘 와요, 손목이 불편해요" hidden>
+        </div>
+        <button class="btn ghost" id="obAdd" type="button" style="align-self:flex-start">이 운동 추가</button>
+      </div>
+      <div id="obList" class="stack" style="gap:6px"></div>
+      <div class="row"><button class="btn ghost" id="ob3Back" type="button">이전</button><button class="btn" id="obDone" style="flex:1">시작하기</button></div>
+    </div>
+  </section>
+
+  <div id="main" hidden>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-today" aria-selected="true" data-tab="today"><span class="en">TODAY</span>오늘 루틴</button>
+    <button class="tab" role="tab" id="tab-log" aria-selected="false" data-tab="log"><span class="en">LOG</span>기록</button>
+    <button class="tab" role="tab" id="tab-week" aria-selected="false" data-tab="week"><span class="en">WEEK</span>주간</button>
+    <button class="tab" role="tab" id="tab-me" aria-selected="false" data-tab="me"><span class="en">ME</span>내 정보</button>
+  </nav>
+
+  <!-- TODAY -->
+  <section id="panel-today" class="today-grid">
+    <div class="today-main stack">
+    <div class="banner nudge" id="bodyNudge" hidden></div>
+    <div class="card stack" style="gap:16px">
+      <div>
+        <p class="label">오늘 운동할 수 있는 시간</p>
+        <div class="chips" id="timeChips" data-single>
+          <button class="chip" data-v="30">30분</button><button class="chip" data-v="45" aria-pressed="true">45분</button><button class="chip" data-v="60">60분</button><button class="chip" data-v="90">90분</button>
+        </div>
+      </div>
+      <div>
+        <p class="label">컨디션</p>
+        <div class="chips" id="condChips" data-single>
+          <button class="chip" data-v="좋음">좋음</button><button class="chip" data-v="보통" aria-pressed="true">보통</button><button class="chip" data-v="피곤함">피곤함</button>
+        </div>
+      </div>
+      <div class="split-hint" id="splitHint" hidden></div>
+      <div>
+        <p class="label">하고 싶은 부위 (안 고르면 주간 분할의 오늘 차례로 짜요)</p>
+        <div class="chips" id="partChips"></div>
+      </div>
+      <div class="field">
+        <label class="label" for="situation">오늘 상황을 편하게 적어 주세요</label>
+        <textarea id="situation" placeholder="예) 어제 하체 해서 다리가 뻐근해요. 왼쪽 어깨가 살짝 불편해요."></textarea>
+        <div class="chips" id="exampleTexts" style="margin-top:8px"></div>
+      </div>
+      <button class="btn" id="genBtn">오늘 루틴 짜기</button>
+      <p class="note" id="aiStatus" style="margin:0" role="status"></p>
+    </div>
+    <div id="routineBox"></div>
+    </div>
+
+    <!-- 코치 챗봇 -->
+    <aside class="card chat" id="chat" aria-label="코치에게 묻기">
+      <div class="chat-head">
+        <h2>코치에게 묻기</h2>
+        <span class="badge" id="chatBadge" hidden></span>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <p class="chat-empty" id="chatEmpty">루틴을 만들면 운동하면서 여기에 물어볼 수 있어요. 예를 들어 기구 자리가 없을 때, 무게가 너무 무거울 때, 자세가 헷갈릴 때요.</p>
+      </div>
+      <div class="chips" id="chatQuick" data-manual></div>
+      <form class="chat-form" id="chatForm">
+        <label for="chatInput" class="sr">질문</label>
+        <input id="chatInput" autocomplete="off" placeholder="예) 후면 어깨는 안 하나요?  랫풀다운은 왜 해요?" disabled>
+        <button class="btn" id="chatSend" disabled>보내기</button>
+      </form>
+    </aside>
+  </section>
+
+  <!-- LOG -->
+  <section id="panel-log" hidden>
+    <form class="card stack" id="logForm" style="gap:12px">
+      <h2>운동 기록하기</h2>
+      <div class="grid2">
+        <div class="field"><label class="label" for="fDate">날짜</label><input type="date" id="fDate" required></div>
+        <div class="field"><label class="label" for="fName">종목</label><div id="fNameBox"></div></div>
+      </div>
+      <p class="note" id="fInfo" style="margin:0"></p>
+      <div class="grid4">
+        <div class="field"><label class="label" for="fW">무게 (kg)</label><input id="fW" type="number" min="0" step="0.5" inputmode="decimal" value="20"></div>
+        <div class="field"><label class="label" for="fR">횟수</label><input id="fR" type="number" min="1" step="1" inputmode="numeric" value="10"></div>
+        <div class="field"><label class="label" for="fS">세트</label><input id="fS" type="number" min="1" step="1" inputmode="numeric" value="3"></div>
+      </div>
+      <div>
+        <p class="label">체감 난이도</p>
+        <div class="chips" id="feelChips" data-single>
+          <button type="button" class="chip" data-v="쉬움">쉬움</button><button type="button" class="chip" data-v="적당" aria-pressed="true">적당</button><button type="button" class="chip" data-v="힘듦">힘듦</button>
+        </div>
+      </div>
+      <button class="btn" type="submit">기록 저장</button>
+    </form>
+    <div id="logList" class="stack" style="gap:18px"></div>
+  </section>
+
+  <!-- WEEK -->
+  <section id="panel-week" hidden>
+    <div class="banner deload" id="deloadBox" hidden></div>
+    <div class="card stack" style="gap:10px" id="planCard">
+      <div class="row" style="justify-content:space-between"><h2>이번 주 계획</h2><span class="meta" id="planType"></span></div>
+      <div class="plan-days" id="planDays"></div>
+      <p class="note" style="margin:0" id="planNote"></p>
+    </div>
+    <div class="card">
+      <p class="label">최근 7일 운동한 날</p>
+      <div class="week-days" id="weekDays"></div>
+    </div>
+    <div class="stats" id="weekStats"></div>
+    <div class="card">
+      <p class="label">부위별 세트 수 (최근 7일)</p>
+      <div class="bars" id="partBars"></div>
+      <p class="note" style="margin:12px 0 0">주 6세트 미만인 부위는 노란색 숫자로 표시돼요.</p>
+    </div>
+    <div class="card stack" style="gap:10px">
+      <div class="row" style="justify-content:space-between">
+        <p class="label" style="margin:0">종목별 성장</p>
+        <select id="trendSel" style="width:auto;min-width:0;max-width:60%"></select>
+      </div>
+      <div class="chips" id="trendMetric" data-single>
+        <button type="button" class="chip" data-v="e1rm" aria-pressed="true">추정 1RM</button><button type="button" class="chip" data-v="weight">최고 무게</button>
+      </div>
+      <div id="trendChart"></div>
+      <p class="note" style="margin:0">추정 1RM은 한 번에 들 수 있는 최대 무게를 무게와 횟수로 계산한 값이에요 (무게 × (1 + 횟수 ÷ 30)).</p>
+    </div>
+    <div class="card stack" style="gap:10px">
+      <h2>개인 최고 기록과 정체 종목</h2>
+      <div><p class="label">최근 30일 개인 최고 기록</p><div class="stack" style="gap:6px" id="prList"></div></div>
+      <div><p class="label">정체 종목 (최근 3번 기록이 늘지 않음)</p><div class="stack" style="gap:6px" id="plateauList"></div></div>
+    </div>
+    <div class="card stack" style="gap:10px" id="reviewCard">
+      <div class="row" style="justify-content:space-between"><h2>루틴 평가와 운동 속도</h2><span class="meta" id="reviewAvg"></span></div>
+      <p class="note" style="margin:0" id="paceNote"></p>
+      <div class="chips" id="reviewTags" data-manual></div>
+      <ul class="review-list" id="reviewList"></ul>
+    </div>
+    <div class="card stack" style="gap:12px">
+      <h2>AI 주간 피드백</h2>
+      <p class="ai-out" id="weekAi">이번 주 기록을 보고 부족한 부위와 정체된 종목을 짚어 드려요.</p>
+      <button class="btn ghost" id="weekAiBtn" style="align-self:flex-start">피드백 받기</button>
+    </div>
+  </section>
+
+  <!-- ME -->
+  <section id="panel-me" hidden>
+    <div class="card stack">
+      <div class="row" style="justify-content:space-between"><h2>내 정보</h2><span class="note" id="bmi"></span></div>
+      <div id="meProfile"></div>
+      <button class="btn" id="meSave">저장</button>
+    </div>
+    <div class="card stack" style="gap:12px" id="bodyCard">
+      <div class="row" style="justify-content:space-between"><h2>내 몸 상태</h2><span class="meta" id="bodyUpdated"></span></div>
+      <p class="note" style="margin:0">몸 상태는 계속 바뀌니까 달라질 때마다 고쳐 주세요. <b>아픔</b>인 부위에 부담 가는 종목은 추천하지 않고, <b>조심</b>인 부위는 가볍게 넣거나 뒤로 미뤄요.</p>
+      <div class="body-rows" id="bodyRows"></div>
+      <details class="acct" id="bodyLogBox"><summary>변경 기록</summary><ul class="body-log" id="bodyLog"></ul></details>
+    </div>
+    <div class="card stack" style="gap:12px">
+      <h2>운동 선호</h2>
+      <p class="note" style="margin:0">좋아하는 운동과 별로인 운동을 알려 주세요. 이유를 한 줄 적으면 분석해서 루틴 추천에 반영해요. 이유는 적지 않아도 돼요.</p>
+      <div class="pref-add">
+        <div id="prefNameBox" style="min-width:0"></div>
+        <div class="chips" id="prefPick" data-single>
+          <button type="button" class="chip" data-v="like" aria-pressed="true">좋아요</button><button type="button" class="chip" data-v="dislike">별로예요</button>
+        </div>
+        <input id="prefReason" maxlength="80" placeholder="이유 한 줄 (선택) 예) 등에 자극이 잘 와요">
+        <button class="btn ghost" id="prefSave" type="button">저장</button>
+      </div>
+      <div class="pref-lists">
+        <div><p class="label">좋아하는 운동</p><div class="stack" id="likeList" style="gap:6px"></div></div>
+        <div><p class="label">별로인 운동</p><div class="stack" id="dislikeList" style="gap:6px"></div></div>
+      </div>
+    </div>
+    <div class="card stack" style="gap:10px">
+      <h2>추천하지 않는 종목</h2>
+      <p class="note" style="margin:0">헬스장에 기구가 없거나 하기 싫은 종목이에요. 코치에게 "우리 헬스장에 ○○ 기구가 없어요"라고 말하거나 아래에서 추가할 수 있어요.</p>
+      <div class="chips" id="excludedList" data-manual></div>
+      <div class="row"><div id="exclAddBox" style="flex:1;min-width:0"></div><button class="btn ghost" id="exclAdd" type="button">추가</button></div>
+    </div>
+    <div class="card stack" style="gap:10px">
+      <h2>계정</h2>
+      <p class="note" style="margin:0">아이디 <b id="meUser"></b></p>
+      <p class="note" style="margin:0" id="aiUsage"></p>
+      <details class="acct"><summary>비밀번호 바꾸기</summary>
+        <div class="stack" style="gap:8px;margin-top:10px">
+          <input id="pwOld" type="password" autocomplete="current-password" placeholder="지금 비밀번호">
+          <input id="pwNew" type="password" autocomplete="new-password" minlength="8" placeholder="새 비밀번호 (8자 이상)">
+          <button class="btn ghost" id="pwSave" type="button" style="align-self:flex-start">바꾸기</button>
+        </div>
+      </details>
+      <details class="acct"><summary>회원 탈퇴</summary>
+        <div class="stack" style="gap:8px;margin-top:10px">
+          <p class="note" style="margin:0">운동 기록, 내 정보, 운동 선호가 모두 지워지고 되돌릴 수 없어요.</p>
+          <input id="delPw" type="password" autocomplete="current-password" placeholder="비밀번호 확인">
+          <button class="btn ghost danger" id="delAcct" type="button" style="align-self:flex-start">탈퇴하기</button>
+        </div>
+      </details>
+    </div>
+    <div class="card stack" style="gap:10px">
+      <h2>데이터 관리</h2>
+      <p class="note" style="margin:0" id="dataCount"></p>
+      <div class="row">
+        <a class="btn ghost" id="csvDown" href="/api/logs.csv" download>기록 내려받기 (CSV)</a>
+        <button class="btn ghost" id="showGuide" type="button">이용 안내 다시 보기</button>
+        <button class="btn ghost danger" id="clearAll" type="button">모든 운동 기록 지우기</button>
+      </div>
+    </div>
+  </section>
+  </div>
+</div>
+<div class="restbar" id="restBar" hidden role="timer" aria-live="polite">
+  <div class="rest-info"><span class="label" style="margin:0" id="restLabel">휴식</span><b id="restClock">1:30</b></div>
+  <div class="rest-btns"><button type="button" class="btn ghost" id="restPlus">+30초</button><button type="button" class="btn ghost" id="restSkip">건너뛰기</button></div>
+</div>
+<button class="chat-fab" id="chatFab" type="button" hidden>코치에게 묻기</button>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="{{ static_v('app.js') }}"></script>
+</body>
+</html>

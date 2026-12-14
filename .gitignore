@@ -1,0 +1,9 @@
+.env
+*.db
+__pycache__/
+.venv/
+venv/
+.idea/
+.secret_key
+tests/_import.db
+.pytest_cache/
