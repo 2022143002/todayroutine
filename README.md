@@ -4,9 +4,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 배포 주소 | `https://○○○.replit.app` ← 배포 후 입력 |
-| GitHub | `https://github.com/○○○/todayroutine` ← 업로드 후 입력 |
-| 시연 영상 | `https://youtu.be/○○○` ← 녹화 후 입력 |
+| 배포 주소 | https://todayroutine.replit.app |
+| GitHub | https://github.com/2022143002/todayroutine |
+| 시연 영상 | https://youtu.be/7r9U713vQCU |
 | 개발 | 양혜성 (신구대학교, 2026-2 캡스톤프로젝트3 바이브 코딩) |
 | 사용 기술 | Python 3 · Flask · SQLite / PostgreSQL · HTML · CSS · JavaScript · Google Gemini API · Replit |
 
@@ -140,15 +140,160 @@ todayroutine/
 
 ### 2.4 핵심 기능 상세
 
-#### 기능 1. 회원가입과 처음 사용 안내
+#### 기능 1. 회원가입·로그인과 처음 사용 안내
 
 | 로그인 | 처음 사용 안내 (내 정보) |
 |---|---|
 | ![로그인](docs/images/01_login.png) | ![처음 사용 안내](docs/images/02_onboarding.png) |
 
-- 아이디·비밀번호로 가입한다. 비밀번호를 5번 틀리면 1분 동안 로그인을 막는다.
-- 처음 사용 안내 3단계: 안내 동의 → 키·몸무게·경력·목표·운동 장소·주 운동 횟수·조심할 부위 → 평소 하던 운동(무게·날짜·체감·좋아요/별로예요).
-- 관련 코드: `app.py` 의 `/api/auth/*`, `/api/profile`, `database.py` 의 `create_user`, `check_user`
+**왜 로그인이 필요한가**: 처음에는 로그인 없이 한 사람만 쓰는 구조였다. 배포해서 여러 사람이 쓰면 운동 기록과 몸 상태가 서로 섞이기 때문에, 아이디·비밀번호 로그인을 넣고 모든 데이터를 회원별로 나눴다. 이메일이나 소셜 로그인(구글·카카오) 대신 **아이디·비밀번호만** 쓴 이유는, 개인정보(이메일·전화번호)를 받지 않아도 되고 외부 서비스 연동 없이 구현할 수 있기 때문이다.
+
+**회원가입·로그인 흐름**
+
+1. 첫 화면에서 `회원가입` 탭 → 아이디, 비밀번호, 비밀번호 확인 입력
+2. 서버(`app.py` 의 `signup`)가 입력을 검사한다.
+   - 아이디: 영문 소문자·숫자·`_` 4~20자 (대문자로 적어도 소문자로 바꿔 저장)
+   - 비밀번호: 8자 이상, 아이디와 같으면 거절
+   - 이미 있는 아이디면 "이미 사용 중인 아이디예요"
+3. 통과하면 비밀번호를 **해시**로 바꿔 `users` 테이블에 저장하고(`database.create_user`), 바로 로그인 상태가 된다.
+4. 처음 로그인한 회원은 **처음 사용 안내** 3단계로 간다: 안내 동의 → 키·몸무게·경력·목표·운동 장소·주 운동 횟수·조심할 부위 → 평소 하던 운동(무게·날짜·체감·좋아요/별로예요)
+5. 다음부터는 `로그인` 탭에서 아이디·비밀번호를 넣는다. 한 번 로그인하면 **30일** 동안 유지되어 헬스장에서 매번 입력하지 않아도 된다.
+
+**보안 처리**
+
+| 항목 | 구현 방법 |
+|---|---|
+| 비밀번호 저장 | 원문을 저장하지 않고 werkzeug 의 `generate_password_hash` 로 만든 **해시**만 저장한다. 로그인할 때는 `check_password_hash` 로 비교한다. DB가 유출돼도 비밀번호 원문은 알 수 없다 |
+| 로그인 상태 유지 | Flask **세션 쿠키**에 회원 번호를 넣고 서버의 비밀 열쇠(`SECRET_KEY`)로 서명한다. 사용자가 쿠키를 고쳐 다른 회원 번호로 바꾸면 서명이 맞지 않아 거부된다 |
+| 쿠키 보호 | `HttpOnly`(자바스크립트로 쿠키를 읽을 수 없음), `SameSite=Lax`(다른 사이트에서 몰래 요청 보내기 방지), 배포 시 `Secure`(https 에서만 전송) |
+| 비밀번호 대입 공격 | 같은 아이디로 5번 틀리면 **60초** 동안 로그인을 막는다 |
+| 로그인 확인 | 내 데이터가 오가는 모든 API에 `@login_required` 를 붙였다. 로그인하지 않으면 401 을 돌려주고 화면은 로그인 창으로 돌아간다 |
+| 회원별 데이터 분리 | DB 조회·삭제 함수가 모두 `user_id` 를 함께 받는다. 다른 회원의 기록 번호로 삭제를 요청해도 `WHERE id = ? AND user_id = ?` 조건 때문에 지워지지 않는다 (테스트로 확인) |
+| 틀린 이유 숨기기 | 아이디가 없는 경우와 비밀번호가 틀린 경우 모두 "아이디 또는 비밀번호가 맞지 않아요"로 똑같이 답해, 어떤 아이디가 가입돼 있는지 알 수 없게 했다 |
+
+**계정 관리** (내 정보 탭 → 계정)
+
+- **로그아웃**: 화면 오른쪽 위 `로그아웃`. 세션을 지운다.
+- **비밀번호 바꾸기**: 지금 비밀번호를 맞게 넣어야 새 비밀번호(8자 이상)로 바뀐다.
+- **회원 탈퇴**: 비밀번호를 한 번 더 확인한 뒤 운동 기록, 내 정보, 운동 끝 기록, AI 사용 기록까지 **모두 지우고** 계정을 삭제한다.
+
+**관련 코드**: `app.py` 의 `login_required`, `signup`, `login`, `logout`, `password`, `delete_account` / `database.py` 의 `create_user`, `check_user`, `change_password`, `delete_user` / `static/app.js` 의 `showAuth`, `enterApp` / 테스트 `tests/test_auth.py`
+
+**구현 방법 (코드로 보는 로그인)**
+
+로그인은 화면(app.js) → 서버(app.py) → DB(database.py) 세 곳이 나눠 맡는다.
+
+```
+[화면 app.js]                    [서버 app.py]                        [DB database.py]
+아이디·비밀번호 입력
+  └ POST /api/auth/signup ───▶ 입력 검사 (아이디 규칙, 8자 이상)
+                                 └ create_user() ─────────────────▶ 비밀번호 해시로 바꿔 users 에 저장
+                                 └ session["uid"] = 회원번호
+  ◀──── 서명된 쿠키 ─────────── (브라우저에 로그인 쿠키 저장)
+GET /api/logs (쿠키 자동 전송) ─▶ @login_required: 쿠키의 uid 확인
+                                 └ list_logs(uid) ─────────────────▶ WHERE user_id = uid  (내 기록만)
+```
+
+① **DB: 회원 테이블과 비밀번호 해시** (`database.py`)
+
+```python
+CREATE TABLE users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    username      TEXT NOT NULL UNIQUE,   -- 같은 아이디 중복 가입 불가
+    password_hash TEXT NOT NULL,          -- 비밀번호 원문이 아니라 해시만 저장
+    created_at    INTEGER NOT NULL
+)
+
+def create_user(username, password):
+    # generate_password_hash: "pass1234!" → "scrypt:32768:8:1$...(알아볼 수 없는 글자)"
+    conn.execute("INSERT INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
+                 (username, generate_password_hash(password), _now()))
+
+def check_user(username, password):
+    row = conn.execute("SELECT id, password_hash FROM users WHERE username = ?", (username,)).fetchone()
+    if row and check_password_hash(row["password_hash"], password):   # 입력한 비밀번호를 같은 방식으로 해시해 비교
+        return row["id"]
+    return None
+```
+
+② **서버: 세션 설정** (`app.py`). 로그인 상태는 서버가 서명한 쿠키로 유지한다.
+
+```python
+app.config.update(
+    SECRET_KEY=_secret_key(),                        # 쿠키 서명 열쇠 (.env / Replit Secrets)
+    PERMANENT_SESSION_LIFETIME=timedelta(days=30),   # 로그인 유지 30일
+    SESSION_COOKIE_HTTPONLY=True,                    # 자바스크립트로 쿠키 읽기 금지
+    SESSION_COOKIE_SAMESITE="Lax",                   # 다른 사이트에서 보낸 요청에는 쿠키 안 붙임
+    SESSION_COOKIE_SECURE=os.getenv("HTTPS") == "1", # 배포(https)에서만 쿠키 전송
+)
+```
+
+③ **서버: 회원가입과 로그인** (`app.py`)
+
+```python
+USERNAME_RE = re.compile(r"^[a-z0-9_]{4,20}$")
+
+@app.post("/api/auth/signup")
+def signup():
+    username = data["username"].strip().lower()
+    if not USERNAME_RE.match(username): return 오류("아이디는 영문 소문자, 숫자, _ 로 4~20자")
+    if len(password) < 8:               return 오류("비밀번호는 8자 이상")
+    uid = database.create_user(username, password)
+    if not uid:                         return 오류("이미 사용 중인 아이디예요."), 409
+    session["uid"] = uid                # 가입하면 바로 로그인
+    session.permanent = True            # 30일 유지
+
+@app.post("/api/auth/login")
+def login():
+    fails, until = _FAILS.get(username, (0, 0))
+    if until > time.time():             return 오류("잠시 뒤에 다시 시도"), 429   # 5번 틀리면 60초 잠금
+    uid = database.check_user(username, password)
+    if not uid:
+        _FAILS[username] = (fails + 1, time.time() + 60 if fails + 1 >= 5 else 0)
+        return 오류("아이디 또는 비밀번호가 맞지 않아요."), 401
+    session["uid"] = uid
+```
+
+④ **서버: 로그인한 회원만 통과시키는 데코레이터** (`app.py`). 내 데이터가 오가는 API 위에 `@login_required` 한 줄만 붙이면 된다.
+
+```python
+def login_required(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        uid = session.get("uid")
+        if not uid or not database.get_user(uid):     # 쿠키가 없거나, 탈퇴한 회원이면
+            return jsonify(error="로그인이 필요해요."), 401
+        g.uid = uid                                   # 이 요청 동안 '지금 회원 번호'
+        return view(*args, **kwargs)
+    return wrapper
+
+@app.get("/api/logs")
+@login_required
+def get_logs():
+    return jsonify(database.list_logs(g.uid))         # 항상 내 번호로만 조회
+```
+
+⑤ **화면: 로그인 창과 자동 로그아웃 처리** (`static/app.js`)
+
+```javascript
+// 모든 서버 요청은 api() 하나로 보낸다. 쿠키는 브라우저가 자동으로 붙인다.
+async function api(path, opts={}){
+  const res = await fetch(path, {headers:{"Content-Type":"application/json"}, credentials:"same-origin", ...opts});
+  if(res.status===401 && !path.startsWith("/api/auth/")) showAuth("로그인이 끝났어요. 다시 로그인해 주세요.");
+  ...
+}
+
+// 로그인/가입 버튼
+$("#authForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  await api(`/api/auth/${authMode}`, {method:"POST", body:JSON.stringify({username, password})});
+  await enterApp();   // 내 정보가 없으면 처음 사용 안내, 있으면 오늘 루틴 화면
+});
+```
+
+⑥ **테스트로 확인** (`tests/test_auth.py`): 로그인 없이 API 호출 시 401, 아이디·비밀번호 규칙, **A 회원의 기록을 B 회원이 보거나 지울 수 없음**, 5번 실패 시 잠금, 비밀번호 변경과 탈퇴를 자동으로 검사한다.
+
+> 위 코드는 설명을 위해 핵심 줄만 남긴 것이다. 전체 코드는 각 파일에서 볼 수 있다.
 
 #### 기능 2. 오늘 루틴 추천 (핵심 기능 1)
 
@@ -255,9 +400,11 @@ todayroutine/
 
 ### 2.7 시연 영상
 
-[![시연 영상](docs/images/00_desktop.png)](https://youtu.be/○○○)
+[![시연 영상](docs/images/00_desktop.png)](https://youtu.be/7r9U713vQCU)
 
-시연 순서: 회원가입 → 처음 사용 안내 → 상황 문장으로 루틴 받기 → 세트 체크와 휴식 타이머 → "자리가 없어요" 질문과 종목 바꾸기 → 기록 저장과 요약 카드·평가 → 주간 탭 → 휴대폰 홈 화면 설치
+영상 주소: https://youtu.be/7r9U713vQCU
+
+시연 순서: ① 회원가입과 처음 사용 안내 → ② 상황 문장으로 오늘 루틴 짜기 (AI 추천) → ③ 코치에게 "자리가 없어요" 묻고 버튼으로 종목 바꾸기
 
 ---
 
@@ -281,14 +428,22 @@ todayroutine/
 
 ### 3.2 다른 사용자 피드백
 
-> 친구·가족에게 배포 주소를 주고 써 보게 한 뒤 받은 의견을 적는다. (작성 예정)
+배포 주소를 지인 1명(사용자 A)에게 주고 직접 써 보게 한 뒤 의견을 받았다.
 
-| 사용자 | 운동 경력 | 좋았던 점 | 불편한 점 | 반영 계획 |
-|---|---|---|---|---|
-| 사용자 A | | | | |
-| 사용자 B | | | | |
+| 구분 | 사용자 A 의견 |
+|---|---|
+| 좋았던 점 | 운동 종류가 생각보다 많다. |
+| 좋았던 점 | 추천해 주는 루틴이 꽤 괜찮다. |
+| 불편한 점 | 자기 헬스장에는 없는 기구를 쓰라고 할 때가 많다. |
 
-앱 안의 **루틴 만족도 평가**(주간 탭의 `루틴 평가와 운동 속도`)에 모인 별점과 태그도 함께 정리한다.
+**분석과 반영**
+
+- **종목 수와 루틴 품질**: 89개 종목 데이터와, 기록·상황을 근거로 후보 안에서만 고르게 한 방식이 실제 사용자에게도 긍정적으로 받아들여졌다.
+- **없는 기구 문제**: 지금은 운동 장소를 헬스장·홈짐·맨몸 세 가지로만 나눠서, 헬스장마다 다른 기구 상황을 미리 알 수 없다. 현재 서비스에서는 다음 방법으로 대응할 수 있다.
+  - 운동 중 종목 카드의 `기구가 사용 중이면` 대체 종목 버튼으로 바로 바꾸기
+  - 코치에게 "우리 헬스장에 ○○ 기구가 없어요"라고 말하면 `앞으로 추천하지 않기` 버튼이 나오고, 이후 추천에서 빠진다 (내 정보 → 추천하지 않는 종목)
+  - 다만 이 방법은 **없는 기구를 한 번 추천받은 뒤에야** 막을 수 있다는 한계가 있다.
+- **반영 계획**: 처음 사용 안내에 **"우리 헬스장 기구 체크"** 단계를 추가해, 바벨·스미스머신·케이블·레그프레스 같은 주요 기구가 있는지 미리 고르게 한다. 없다고 고른 기구를 쓰는 종목은 처음부터 후보에서 뺀다. 나아가 같은 헬스장 사용자끼리 기구 목록을 공유하는 기능으로 확장한다 (3.4 향후 보완 사항).
 
 ### 3.3 서비스의 한계
 
@@ -298,13 +453,16 @@ todayroutine/
 - **시간 측정의 오차**: 실제 시간은 첫 세트 완료부터 저장까지라서, 저장을 늦게 누르면 길게 잡힌다(0.6~1.6배로 제한해 영향을 줄임).
 - **체감 입력에 의존**: 쉬움/적당/힘듦은 주관적이라 같은 무게도 사람마다 다르게 적는다.
 - **오프라인 미지원**: 홈 화면에 설치해도 루틴 추천과 기록에는 인터넷 연결이 필요하다.
+- **로그인 보안의 한계**: 비밀번호 찾기(재설정) 기능이 없어 잊어버리면 새로 가입해야 한다. 로그인 실패 횟수는 서버 메모리에 저장해서, 서버가 다시 켜지거나 여러 서버 프로세스로 나뉘면 횟수가 초기화될 수 있다.
 
 ### 3.4 향후 보완 사항
 
+- 우리 헬스장 기구 체크 (사용자 피드백 반영): 처음 사용 안내에서 있는 기구를 미리 골라, 없는 기구를 쓰는 종목은 처음부터 추천하지 않기
 - 헬스장별 기구 목록 공유: 같은 헬스장 사용자끼리 있는 기구·없는 기구를 공유
 - 식단 기록 연동: 목표(근비대·다이어트)에 맞춘 단백질·칼로리 안내
 - 실제 사용자 테스트를 늘려 무게 증량 규칙과 시간 계산 계수 조정
 - 오프라인 기록 저장 후 연결되면 서버로 보내기
+- 비밀번호 재설정(이메일 인증 선택), 로그인 실패 횟수를 DB에 저장
 - 자주 쓰는 종목에는 업로더가 허용한 공식 임베드 영상으로 자세 안내
 
 ---
@@ -327,7 +485,7 @@ todayroutine/
 
 1. PyCharm **Git → GitHub → GitHub에서 프로젝트 공유** 로 업로드 (`.env` 는 자동 제외)
 2. Replit **Import from GitHub** → **Database(PostgreSQL)** 만들기 → **Secrets** 에 `GEMINI_API_KEY`, `SECRET_KEY`, `HTTPS=1`
-3. **Run** 으로 확인 → **Deploy(Autoscale)** → `https://○○○.replit.app`
+3. **Run** 으로 확인 → **Deploy(Autoscale)** → https://todayroutine.replit.app
 
 ### 4.3 테스트
 
